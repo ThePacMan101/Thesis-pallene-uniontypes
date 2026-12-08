@@ -1,0 +1,207 @@
+%YAML 1.2
+---
+# Sintaxe de Pallene para blocos ```pallene no Typst.
+# Base: Lua 5.4 + anotações de tipo (`:`), `as`, `record`, `typealias`
+# e union types no estilo Teal (`T | U`, `T?`, narrowing com `is`).
+name: Pallene
+scope: source.pallene
+file_extensions: [pallene, pln]
+
+variables:
+  ident: '[A-Za-z_][A-Za-z0-9_]*'
+  builtin_types: '\b(?:integer|float|boolean|string|any|nil|module|value)\b'
+
+contexts:
+  main:
+    - include: comments
+    - include: strings
+    - include: numbers
+
+    # ::label::
+    - match: '(::)\s*({{ident}})\s*(::)'
+      captures:
+        1: punctuation.separator.label.pallene
+        2: entity.name.label.pallene
+        3: punctuation.separator.label.pallene
+
+    # record Nome ... end
+    - match: '\b(record)\s+({{ident}})'
+      captures:
+        1: keyword.declaration.record.pallene
+        2: entity.name.type.pallene
+
+    # typealias Nome = <tipo>
+    - match: '\b(typealias)\s+({{ident}})\s*(=)'
+      captures:
+        1: keyword.declaration.typealias.pallene
+        2: entity.name.type.pallene
+        3: keyword.operator.assignment.pallene
+      push: type
+
+    # function nome / function m.nome / function obj:metodo
+    - match: '\b(function)\s+({{ident}}(?:\s*[.:]\s*{{ident}})*)'
+      captures:
+        1: keyword.declaration.function.pallene
+        2: entity.name.function.pallene
+    - match: '\bfunction\b'
+      scope: keyword.declaration.function.pallene
+
+    # cast e narrowing: `x as T`, `x is T`
+    - match: '\b(as|is)\b'
+      scope: keyword.operator.type.pallene
+      push: type
+
+    # chamada de método: obj:metodo(...) / obj:metodo "..." / obj:metodo {...}
+    - match: '(:)\s*({{ident}})(?=\s*[(\{"''])'
+      captures:
+        1: punctuation.accessor.method.pallene
+        2: entity.name.function.method.pallene
+
+    # qualquer outro `:` inicia uma anotação de tipo
+    - match: ':'
+      scope: punctuation.separator.type.pallene
+      push: type
+
+    - match: '\b(?:and|or|not)\b'
+      scope: keyword.operator.logical.pallene
+    - match: '\b(?:local|export)\b'
+      scope: storage.modifier.pallene
+    - match: '\b(?:if|then|elseif|else|end|while|do|for|in|repeat|until|return|break|goto)\b'
+      scope: keyword.control.pallene
+    - match: '\b(?:true|false)\b'
+      scope: constant.language.boolean.pallene
+    - match: '\bnil\b'
+      scope: constant.language.nil.pallene
+    - match: '\.\.\.'
+      scope: constant.language.varargs.pallene
+
+    - match: '\b(?:io|math|string|table|os|utf8|coroutine)\b(?=\s*\.)'
+      scope: support.module.pallene
+    - match: '\b(?:print|tostring|tonumber|type|ipairs|pairs|select|error|assert|setmetatable|getmetatable|rawget|rawset|rawequal|rawlen|pcall|xpcall)\b(?=\s*[(\{"''])'
+      scope: support.function.builtin.pallene
+
+    # chamada de função qualquer
+    - match: '{{ident}}(?=\s*[(\{"''])'
+      scope: variable.function.pallene
+
+    - match: '\.\.|==|~=|<=|>=|<<|>>|//|[-+*/%^#&~|<>]'
+      scope: keyword.operator.pallene
+    - match: '='
+      scope: keyword.operator.assignment.pallene
+
+  # ---------------------------------------------------------------- tipos
+  #
+  # `type` espera um tipo atômico; `type-after` espera um operador de tipo
+  # (`|`, `?`, `->`, `.`) e sai assim que encontra outra coisa.
+
+  type:
+    - include: comments
+    - match: '\{'
+      scope: punctuation.section.braces.begin.pallene
+      set: [type-after, type-braces]
+    - match: '\('
+      scope: punctuation.section.parens.begin.pallene
+      set: [type-after, type-parens]
+    - match: '{{builtin_types}}'
+      scope: storage.type.builtin.pallene
+      set: type-after
+    - match: '{{ident}}'
+      scope: entity.name.type.pallene
+      set: type-after
+    - match: '(?=\S)'
+      pop: true
+
+  type-after:
+    - include: comments
+    - match: '\?'
+      scope: keyword.operator.type.optional.pallene
+    - match: '\|'
+      scope: keyword.operator.type.union.pallene
+      set: type
+    - match: '->'
+      scope: keyword.operator.type.arrow.pallene
+      set: type
+    - match: '(\.)\s*({{ident}})'
+      captures:
+        1: punctuation.accessor.pallene
+        2: entity.name.type.pallene
+    - match: '(?=\S)'
+      pop: true
+
+  # {T} ou {K: V}
+  type-braces:
+    - include: comments
+    - match: '\}'
+      scope: punctuation.section.braces.end.pallene
+      pop: true
+    - match: '[:,]'
+      scope: punctuation.separator.pallene
+    - match: '(?=[A-Za-z_{(])'
+      push: type
+    - match: '(?=\S)'
+      pop: true
+
+  # (T1, T2) — parâmetros de tipo função ou agrupamento
+  type-parens:
+    - include: comments
+    - match: '\)'
+      scope: punctuation.section.parens.end.pallene
+      pop: true
+    - match: ','
+      scope: punctuation.separator.pallene
+    - match: '(?=[A-Za-z_{(])'
+      push: type
+    - match: '(?=\S)'
+      pop: true
+
+  # ------------------------------------------------------------ literais
+
+  comments:
+    - match: '--\[(=*)\['
+      scope: punctuation.definition.comment.begin.pallene
+      push:
+        - meta_scope: comment.block.pallene
+        - match: '\]\1\]'
+          scope: punctuation.definition.comment.end.pallene
+          pop: true
+    - match: '--'
+      scope: punctuation.definition.comment.pallene
+      push:
+        - meta_scope: comment.line.pallene
+        - match: '$'
+          pop: true
+
+  strings:
+    - match: '"'
+      scope: punctuation.definition.string.begin.pallene
+      push:
+        - meta_scope: string.quoted.double.pallene
+        - include: string-escapes
+        - match: '"|$'
+          scope: punctuation.definition.string.end.pallene
+          pop: true
+    - match: "'"
+      scope: punctuation.definition.string.begin.pallene
+      push:
+        - meta_scope: string.quoted.single.pallene
+        - include: string-escapes
+        - match: "'|$"
+          scope: punctuation.definition.string.end.pallene
+          pop: true
+    - match: '\[(=*)\['
+      scope: punctuation.definition.string.begin.pallene
+      push:
+        - meta_scope: string.quoted.multiline.pallene
+        - match: '\]\1\]'
+          scope: punctuation.definition.string.end.pallene
+          pop: true
+
+  string-escapes:
+    - match: '\\(?:[abfnrtvz\\"''\n]|x\h\h|\d{1,3}|u\{\h+\})'
+      scope: constant.character.escape.pallene
+
+  numbers:
+    - match: '\b0[xX]\h*(?:\.\h*)?(?:[pP][-+]?\d+)?\b'
+      scope: constant.numeric.hex.pallene
+    - match: '(?:\b\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?\b'
+      scope: constant.numeric.pallene

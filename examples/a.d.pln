@@ -1,0 +1,11 @@
+record Point x: float; y: float end
+typealias Vec2 = Point
+curry: (integer) -> (integer) -> integer
+foo: (float) -> string
+P: (float, float) -> Point
+print: (Point) -> 
+points: (float, float, float, float, integer) -> {Point}
+sum: ({Point}) -> Point
+mean: ({Point}) -> Point
+getCounter: () -> () -> integer
+checkPoint: (any) -> (boolean, Point)
