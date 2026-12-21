@@ -4,16 +4,16 @@
 #import "ufrj.typ": *
 
 #show: ufrj-tcc.with(
-  titulo: "Título do trabalho de conclusão de curso",
-  subtitulo: "Subtítulo, se houver", // ou none
-  autores: ("Nome Completo do Aluno 1", "Nome Completo do Aluno 2"),
-  orientador: "Prof. Nome do Orientador",
+  titulo: "Implementando tipos união na linguagem de programação Pallene",
+  //subtitulo: "Subtítulo, se houver", // ou none
+  autores: ("Lucas Pimentel Alves da Costa"),
+  orientador: "Prof. Hugo Musso Gualandi",
   rotulo-orientador: "Orientador", // ou "Orientadora"
-  coorientador: "Profa. Nome da Coorientadora", // ou none
-  rotulo-coorientador: "Coorientadora", // ou "Coorientador"
+  // coorientador: "Profa. Nome da Coorientadora", // ou none
+  // rotulo-coorientador: "Coorientadora", // ou "Coorientador"
   grau: "Bacharel", // ou "Bacharela"
-  ano: 2026,
-  // unidade: "Instituto de Computação",
+  ano: 2027,
+  unidade: "Instituto de Computação",
   // fonte: "Times New Roman",
   // frente-verso: true,
 )
@@ -25,12 +25,12 @@
 #folha-rosto()
 #ficha-catalografica()
 #folha-aprovacao(banca: (
-  (nome: "Nome do Orientador", titulacao: "Titulação", instituicao: "Instituição"),
+  (nome: "Prof. Hugo Musso Gualandi", titulacao: "D.Sc.", instituicao: "IC/UFRJ"),
   (nome: "Nome do Membro 1", titulacao: "Titulação", instituicao: "Instituição"),
   (nome: "Nome do Membro 2", titulacao: "Titulação", instituicao: "Instituição"),
 ))
-#include "pre-textuais/dedicatoria.typ" // opcional
-#include "pre-textuais/agradecimentos.typ" // opcional
+// #include "pre-textuais/dedicatoria.typ" // opcional
+// #include "pre-textuais/agradecimentos.typ" // opcional
 #include "pre-textuais/epigrafe.typ" // opcional
 #include "pre-textuais/resumo.typ"
 #include "pre-textuais/abstract.typ"
@@ -39,8 +39,8 @@
 #lista-codigos()
 #lista-tabelas()
 #lista-quadros()
-#include "pre-textuais/siglas.typ" // opcional
-#include "pre-textuais/simbolos.typ" // opcional
+// #include "pre-textuais/siglas.typ" // opcional
+// #include "pre-textuais/simbolos.typ" // opcional
 #sumario()
 
 // ------------------------------- Textuais -----------------------------------

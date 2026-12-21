@@ -2,6 +2,6 @@
 
 // Na ordem em que aparecem no texto.
 #lista-simbolos((
-  ($Theta$, [Limite assintótico justo]),
-  ($in$, [Pertence]),
+//  ($Theta$, [Limite assintótico justo]),
+//  ($in$, [Pertence]),
 ))

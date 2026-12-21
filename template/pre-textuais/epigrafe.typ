@@ -1,6 +1,6 @@
 #import "../ufrj.typ": *
 
 #epigrafe(
-  [Citação relacionada ao tema do trabalho.],
-  [Nome do autor da citação],
+  [Simplicity is prerequisite for reliability.],
+  [Edsger W. Dijkstra],
 )
