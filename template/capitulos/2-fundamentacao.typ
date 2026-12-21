@@ -15,7 +15,7 @@ Itens com `+` viram alíneas, e os itens aninhados viram subalíneas:
   + primeira subalínea;
   + segunda subalínea;
 + segunda alínea.
-
+/*
 == Citações
 
 As obras ficam em `pos-textuais/referencias.bib`, e só as citadas aparecem na lista
@@ -49,3 +49,4 @@ Quando não houve acesso à obra original, só a obra consultada entra nas refer
 #apud("Sobrenome", 1990, <cormen2012>, 25).
 
 Notas de rodapé também funcionam.#footnote[Texto da nota de rodapé.]
+*/
