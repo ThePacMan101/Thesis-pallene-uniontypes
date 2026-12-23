@@ -1,6 +1,19 @@
 #import "../ufrj.typ": *
 
 = Fundamentação teórica <cap-fundamentacao>
+/*
+No @cap-fundamentacao, mostramos a fundamentação teórica por trás das decisões de design que tomamos
+para a implementação dos tipos de união em Pallene. Começamos com as características fundamentais da
+linguagem, suas diferenças para Lua, como funciona a transpilação #emph[ahead-of-time] para C, como
+a API de Lua é usada, e os compromissos que Pallene assume no seu design. Em seguida, explicamos em
+detalhes o que são tipos de união, suas características e como outras linguagens os implementam. Por
+fim, falamos sobre como os fundamentos de Pallene afetaram as decisões de #emph[design] finais de
+projeto.
+*/
+
+Para implementar tipos de união em Pallene, temos que nos preocupar com as características
+fundamentais e objetivos da linguagem. A
+
 
 == Seções e listas
 
